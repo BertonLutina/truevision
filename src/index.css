@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #1A1A1A;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Keyframes ──────────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-8px) rotate(1deg); }
+  66%       { transform: translateY(4px) rotate(-1deg); }
+}
+
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.12; }
+  50%       { transform: scale(1.15) translate(-20px, -15px); opacity: 0.18; }
+}
+
+@keyframes orbPulse2 {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.07; }
+  50%       { transform: scale(1.2) translate(15px, 10px); opacity: 0.12; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes barGrow {
+  from { width: 0%; }
+  to   { width: var(--bar-w); }
+}
+
+@keyframes lineGrow {
+  from { height: 0; }
+  to   { height: 100%; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes ping-slow {
+  0%    { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes tilt {
+  0%, 100% { transform: rotate(-1deg) translateY(0); }
+  50%       { transform: rotate(1deg) translateY(-6px); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ─── Animation utility classes ──────────────────────────────────── */
+
+.animate-fade-up        { animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-fade-in        { animation: fadeIn 0.6s ease both; }
+.animate-fade-left      { animation: fadeLeft 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-fade-right     { animation: fadeRight 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-scale-in       { animation: scaleIn 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-float          { animation: float 4s ease-in-out infinite; }
+.animate-float-slow     { animation: floatSlow 6s ease-in-out infinite; }
+.animate-orb1           { animation: orbPulse 8s ease-in-out infinite; }
+.animate-orb2           { animation: orbPulse2 10s ease-in-out infinite; }
+.animate-spin-slow      { animation: spinSlow 20s linear infinite; }
+.animate-marquee        { animation: marquee 30s linear infinite; }
+.animate-ping-slow      { animation: ping-slow 2.5s cubic-bezier(0,0,0.2,1) infinite; }
+.animate-tilt           { animation: tilt 5s ease-in-out infinite; }
+.animate-gradient       { background-size: 300% 300%; animation: gradientShift 6s ease infinite; }
+
+/* delay helpers */
+.delay-100  { animation-delay: 0.1s; }
+.delay-150  { animation-delay: 0.15s; }
+.delay-200  { animation-delay: 0.2s; }
+.delay-300  { animation-delay: 0.3s; }
+.delay-400  { animation-delay: 0.4s; }
+.delay-500  { animation-delay: 0.5s; }
+.delay-600  { animation-delay: 0.6s; }
+.delay-700  { animation-delay: 0.7s; }
+.delay-800  { animation-delay: 0.8s; }
+.delay-1000 { animation-delay: 1.0s; }
+
+/* shimmer button */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s ease infinite;
+}
+
+/* bar animation – set --bar-w on element */
+.bar-animate {
+  animation: barGrow 1.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* line draw */
+.line-animate {
+  animation: lineGrow 0.8s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* card glow ring */
+.glow-ring {
+  box-shadow: 0 0 0 0 rgba(198,176,145,0);
+  transition: box-shadow 0.3s ease;
+}
+.glow-ring:hover {
+  box-shadow: 0 0 0 4px rgba(198,176,145,0.25), 0 20px 40px rgba(6,62,35,0.10);
+}
+
+/* marquee wrapper */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
