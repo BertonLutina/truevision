@@ -1,4 +1,5 @@
 import { ThemeProvider } from './context/ThemeContext'
+import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Services from './components/Services'
@@ -13,18 +14,20 @@ import Footer from './components/Footer'
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300">
-        <Navbar />
-        <Hero />
-        <Services />
-        <Process />
-        <About />
-        <Pricing />
-        <Testimonials />
-        <CTA />
-        <Contact />
-        <Footer />
-      </div>
+      <LanguageProvider>
+        <div className="min-h-screen bg-white dark:bg-gray-950 transition-colors duration-300">
+          <Navbar />
+          <Hero />
+          <Services />
+          <Process />
+          <About />
+          <Pricing />
+          <Testimonials />
+          <CTA />
+          <Contact />
+          <Footer />
+        </div>
+      </LanguageProvider>
     </ThemeProvider>
   )
 }
